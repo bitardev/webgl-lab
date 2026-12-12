@@ -1,0 +1,170 @@
+[
+  {
+    "id": "japan",
+    "name": "Japan",
+    "native": "日本国",
+    "file": "data/japan.png",
+    "width": 918,
+    "height": 1024,
+    "maxElevation": 3617,
+    "bbox": [
+      121.078,
+      22.698,
+      147.622,
+      47.002
+    ],
+    "peak": {
+      "name": "Mount Fuji",
+      "elevation": 3776,
+      "x": 0.6649,
+      "y": 0.479
+    }
+  },
+  {
+    "id": "morocco",
+    "name": "Morocco",
+    "native": "المغرب",
+    "file": "data/morocco.png",
+    "width": 990,
+    "height": 1024,
+    "maxElevation": 3912,
+    "bbox": [
+      -17.9726,
+      20.5496,
+      -0.0731,
+      36.7969
+    ],
+    "peak": {
+      "name": "Jbel Toubkal",
+      "elevation": 4167,
+      "x": 0.5618,
+      "y": 0.3531
+    }
+  },
+  {
+    "id": "france",
+    "name": "France",
+    "native": "",
+    "file": "data/france.png",
+    "width": 1024,
+    "height": 954,
+    "maxElevation": 4496,
+    "bbox": [
+      -6.53,
+      40.6,
+      10.83,
+      51.8
+    ],
+    "peak": {
+      "name": "Mont Blanc",
+      "elevation": 4806,
+      "x": 0.7716,
+      "y": 0.5328
+    }
+  },
+  {
+    "id": "italy",
+    "name": "Italy",
+    "native": "Italia",
+    "file": "data/italy.png",
+    "width": 791,
+    "height": 1024,
+    "maxElevation": 4502,
+    "bbox": [
+      5.8878,
+      34.7935,
+      19.2323,
+      47.781
+    ],
+    "peak": {
+      "name": "Monte Bianco",
+      "elevation": 4806,
+      "x": 0.0732,
+      "y": 0.15
+    }
+  },
+  {
+    "id": "switzerland",
+    "name": "Switzerland",
+    "native": "Schweiz · Suisse · Svizzera",
+    "file": "data/switzerland.png",
+    "width": 1024,
+    "height": 657,
+    "maxElevation": 4445,
+    "bbox": [
+      5.6841,
+      45.7019,
+      10.7373,
+      47.92
+    ],
+    "peak": {
+      "name": "Dufourspitze",
+      "elevation": 4634,
+      "x": 0.4319,
+      "y": 0.894
+    }
+  },
+  {
+    "id": "iceland",
+    "name": "Iceland",
+    "native": "Ísland",
+    "file": "data/iceland.png",
+    "width": 1024,
+    "height": 695,
+    "maxElevation": 2005,
+    "bbox": [
+      -25.2021,
+      63.2067,
+      -12.8407,
+      66.7542
+    ],
+    "peak": {
+      "name": "Hvannadalshnúkur",
+      "elevation": 2110,
+      "x": 0.6896,
+      "y": 0.7722
+    }
+  },
+  {
+    "id": "new-zealand",
+    "name": "New Zealand",
+    "native": "Aotearoa",
+    "file": "data/new-zealand.png",
+    "width": 752,
+    "height": 1024,
+    "maxElevation": 3071,
+    "bbox": [
+      165.008,
+      -48.416,
+      179.792,
+      -33.184
+    ],
+    "peak": {
+      "name": "Aoraki / Mount Cook",
+      "elevation": 3724,
+      "x": 0.3473,
+      "y": 0.6835
+    }
+  },
+  {
+    "id": "nepal",
+    "name": "Nepal",
+    "native": "नेपाल",
+    "file": "data/nepal.png",
+    "width": 1024,
+    "height": 582,
+    "maxElevation": 8053,
+    "bbox": [
+      79.542,
+      26.0994,
+      88.6574,
+      30.6613
+    ],
+    "peak": {
+      "name": "Mount Everest",
+      "elevation": 8849,
+      "x": 0.8099,
+      "y": 0.586
+    }
+  }
+]

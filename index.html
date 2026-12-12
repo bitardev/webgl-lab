@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Youssef Bitar · WebGL, Three.js and GLSL</title>
+  <meta name="description" content="Live WebGL work by Youssef Bitar: custom GLSL shaders, Three.js and React Three Fiber, built to a frame budget." />
+  <meta property="og:title" content="Youssef Bitar · WebGL, Three.js and GLSL" />
+  <meta property="og:description" content="Live shader demos: Country Relief, Glass Knot, Iris Strands, and a React Three Fiber + TypeScript build." />
+  <meta property="og:image" content="https://webgl.develop-better-solutions.com/previews/knot.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" />
+</head>
+<body>
+  <section class="hero">
+    <div class="hero__fx" id="hero-fx" aria-hidden="true"></div>
+    <div class="hero__text">
+      <p class="eyebrow">WebGL · Three.js · GLSL · React Three Fiber</p>
+      <h1>Youssef Bitar</h1>
+      <p class="lede">Twelve years building for the web, lately mostly real-time graphics: custom shaders, physically based materials and the plumbing that keeps them at a steady frame rate on real hardware.</p>
+      <p class="links">
+        <a href="#work">See the work ↓</a>
+        <a href="https://www.linkedin.com/in/bitar-youssef" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/bitardev/webgl-lab" target="_blank" rel="noopener">Source on GitHub</a>
+      </p>
+    </div>
+    <p class="hero__hint">Live: Iris Strands. Move your pointer over it.</p>
+  </section>
+
+  <section class="work" id="work">
+    <h2>Selected work</h2>
+    <p class="sub">Each demo is live, with a panel to tune it, and a link to its source. All four render through one canvas, cap at 30 fps, stop when offscreen or hidden, and respect <code>prefers-reduced-motion</code>.</p>
+    <div class="grid">
+      <a class="card" href="/demos/countries">
+        <img src="/previews/countries.png" alt="Japan drawn in blue elevation tones, with part of it raised into 3D relief" loading="lazy" width="800" height="500" />
+        <div class="card__body">
+          <h3>Country Relief</h3>
+          <p>Real elevation data, flat until you point at it: the land rises into shaded relief with soft shadows, then settles back. Eight countries.</p>
+          <ul class="tags"><li>height-field displacement</li><li>DataTexture</li><li>shadows</li></ul>
+        </div>
+      </a>
+      <a class="card" href="/demos/knot">
+        <img src="/previews/knot.png" alt="A glass trefoil knot with a glowing blue and cyan core" loading="lazy" width="800" height="500" />
+        <div class="card__body">
+          <h3>Glass Knot</h3>
+          <p>A transmissive glass knot refracting a ray-marched volumetric core: smoke, filaments and lightning sheets in one fragment shader.</p>
+          <ul class="tags"><li>volume ray march</li><li>transmission</li><li>HDR / PMREM</li><li>bloom</li></ul>
+        </div>
+      </a>
+      <a class="card" href="/demos/iris">
+        <img src="/previews/iris.png" alt="Thousands of white strands forming an iris around a black pupil" loading="lazy" width="800" height="500" />
+        <div class="card__body">
+          <h3>Iris Strands</h3>
+          <p>7,500 strands animated entirely in the vertex shader from GPU noise. One draw call, zero per-frame CPU work.</p>
+          <ul class="tags"><li>vertex animation</li><li>single draw call</li><li>pointer field</li></ul>
+        </div>
+      </a>
+      <a class="card card--r3f" href="/demos/r3f-knot">
+        <img src="/previews/r3f-knot.png" alt="The glass knot on a dark background, rendered with React Three Fiber" loading="lazy" width="800" height="500" />
+        <div class="card__body">
+          <h3>Glass Knot · React Three Fiber + TypeScript</h3>
+          <p>The same effect as typed React components: compile-time shader defines, memoised geometry, an HDR studio hook, demand frameloop with a 30 fps budget and adaptive DPR.</p>
+          <ul class="tags"><li>R3F</li><li>TypeScript</li><li>postprocessing</li><li>PerformanceMonitor</li></ul>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>How I work on graphics</h2>
+    <ul>
+      <li><strong>Budget first.</strong> One canvas, as few draw calls as the look allows, capped pixel ratio, and rendering that stops when nobody can see it.</li>
+      <li><strong>Shaders that degrade well.</strong> Step counts and post passes are settings, so a phone gets a cheaper version of the same image instead of a broken one.</li>
+      <li><strong>Extend, don't fork.</strong> Physical materials get patched with <code>onBeforeCompile</code> rather than rewritten, so lighting and tone mapping stay correct.</li>
+      <li><strong>Ship it like product code.</strong> TypeScript, disposal on unmount, no leaked contexts, and credits for every asset.</li>
+    </ul>
+    <p class="contact">Work with me: <a href="https://www.develop-better-solutions.com" target="_blank" rel="noopener">develop-better-solutions.com</a> · <a href="https://www.linkedin.com/in/bitar-youssef" target="_blank" rel="noopener">LinkedIn</a></p>
+  </section>
+
+  <footer>Elevation data: AWS Terrain Tiles. Outlines: Natural Earth. HDRI: Poly Haven (CC0). © 2026 Youssef Bitar.</footer>
+  <script type="module" src="/src/home.ts"></script>
+</body>
+</html>
