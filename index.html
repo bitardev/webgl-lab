@@ -7,24 +7,38 @@
   <meta name="description" content="Live WebGL work by Youssef Bitar: custom GLSL shaders, Three.js and React Three Fiber, built to a frame budget." />
   <meta property="og:title" content="Youssef Bitar · WebGL, Three.js and GLSL" />
   <meta property="og:description" content="Live WebGL landing pages and shader demos, including a React Three Fiber + TypeScript build." />
-  <meta property="og:image" content="https://webgl.develop-better-solutions.com/previews/bezel-hero.png" />
+  <meta property="og:image" content="https://webgl.develop-better-solutions.com/previews/ripple-hero.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" />
 </head>
 <body>
-  <section class="hero">
-    <div class="hero__fx" id="hero-fx" aria-hidden="true"></div>
-    <div class="hero__text">
-      <p class="eyebrow">WebGL · Three.js · GLSL · React Three Fiber</p>
-      <h1>Youssef Bitar</h1>
-      <p class="lede">Twelve years building for the web, lately mostly real-time graphics: custom shaders, physically based materials and the plumbing that keeps them at a steady frame rate on real hardware.</p>
-      <p class="links">
-        <a href="#work">See the work ↓</a>
-        <a href="https://www.linkedin.com/in/bitar-youssef" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/bitardev/webgl-lab" target="_blank" rel="noopener">Source on GitHub</a>
-      </p>
+  <section class="hero" id="hero">
+    <header class="nav">
+      <a class="nav__logo" href="https://www.develop-better-solutions.com" target="_blank" rel="noopener" aria-label="Develop Better Solutions">
+        <img src="/logo-dark.svg" alt="Develop Better Solutions" width="140" height="36" />
+      </a>
+      <nav class="nav__links" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#experiments">Experiments</a>
+        <a href="https://github.com/bitardev/webgl-lab" target="_blank" rel="noopener">Source</a>
+        <a class="nav__cta" href="https://www.linkedin.com/in/bitar-youssef" target="_blank" rel="noopener">Get in touch</a>
+      </nav>
+    </header>
+
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Available for remote WebGL roles</p>
+      <h1>Real-time graphics,<br /><em>built to ship.</em></h1>
+      <p class="lede">I'm Youssef Bitar, a web developer of twelve years. These days I build custom GLSL shaders, Three.js and React Three Fiber scenes, held to a steady frame budget on real devices.</p>
+      <div class="hero__actions">
+        <a class="btn btn--dark" href="#work">See the work</a>
+        <a class="btn btn--ghost" href="https://github.com/bitardev/webgl-lab" target="_blank" rel="noopener">Read the source</a>
+      </div>
+      <ul class="stack" aria-label="Skills">
+        <li>GLSL</li><li>Three.js</li><li>React Three Fiber</li><li>TypeScript</li><li>WebGL2</li><li>Performance</li>
+      </ul>
     </div>
-    <p class="hero__hint">Live: Iris Strands. Move your pointer over it.</p>
+
+    <p class="hero__caption"><strong>Live: Ripple.</strong> Ray traced in one full-screen shader, with analytic depth of field. Click the water.</p>
   </section>
 
   <section class="work" id="work">
@@ -37,6 +51,14 @@
           <h3>Bezel Clock · store hero</h3>
           <p>A 3D chrome wall clock floating over giant type, set to the visitor's time and casting a soft shadow on the letters. Product facts pose the clock, bezel finishes swap the metal, and a striped cart drawer slides in.</p>
           <ul class="tags"><li>HDR chrome</li><li>animated poses</li><li>soft shadows</li><li>adaptive frame rate</li></ul>
+        </div>
+      </a>
+      <a class="card" href="/work/ripple-hero/">
+        <img src="/previews/ripple-hero.png" alt="A chrome ball hovering over pale water with concentric ripples" loading="lazy" width="800" height="500" />
+        <div class="card__body">
+          <h3>Ripple · breathing guide</h3>
+          <p>A chrome ball over calm water, ray traced in one shader with analytic depth of field. It works as a breathing guide: each inhale lifts the ball and sends a ring out, and the UI rings are pinned to its projected position.</p>
+          <ul class="tags"><li>ray tracing in GLSL</li><li>analytic DOF</li><li>3D → DOM pinning</li></ul>
         </div>
       </a>
       <a class="card" href="/work/stipple/">
@@ -108,7 +130,7 @@
     <p class="contact">Work with me: <a href="https://www.develop-better-solutions.com" target="_blank" rel="noopener">develop-better-solutions.com</a> · <a href="https://www.linkedin.com/in/bitar-youssef" target="_blank" rel="noopener">LinkedIn</a></p>
   </section>
 
-  <footer>Elevation data: AWS Terrain Tiles. Outlines: Natural Earth. HDRI: Poly Haven (CC0). © 2026 Youssef Bitar.</footer>
+  <footer><img src="/logo-white.svg" alt="Develop Better Solutions" width="110" height="28" class="footer__logo" /><span>Elevation data: AWS Terrain Tiles. Outlines: Natural Earth. HDRI: Poly Haven (CC0). © 2026 Youssef Bitar · Develop Better Solutions.</span></footer>
   <script type="module" src="/src/home.ts"></script>
 </body>
 </html>

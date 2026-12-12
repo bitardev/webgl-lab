@@ -11,6 +11,7 @@ Full landing pages for fictional brands (plus one hero for Develop Better Soluti
 | Page | What it shows |
 |---|---|
 | [Bezel Clock store hero](https://webgl.develop-better-solutions.com/work/bezel-hero/) | A chrome wall clock in front of giant type: HDR reflections, soft shadow on the letters, animated poses driven by the product UI, and a striped cart drawer. The cart is front-end only; nothing is sent. |
+| [Ripple breathing guide](https://webgl.develop-better-solutions.com/work/ripple-hero/) | A chrome ball over water, ray traced in one shader with analytic depth of field; inhales lift the ball and drop rings, and the UI is pinned to its projected position. Also the live hero of the home page. |
 | [Stipple Echo hero](https://webgl.develop-better-solutions.com/work/stipple/) | A procedural figure drawn as embossed dots, mirrored and echoed in endless diamond frames with dispersion fringes, in one full-screen pass. |
 | [Pane product page](https://webgl.develop-better-solutions.com/work/pane-hero/) | A frameless screen in one shader; page UI is positioned from the 3D pane's projected rect. |
 
