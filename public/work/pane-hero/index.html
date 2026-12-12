@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocta One — the screen that isn't there</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --head: "Sora", system-ui, sans-serif; --text: "Inter", system-ui, sans-serif;
+    --ink: #f2f0fb; --mute: rgba(236,234,246,.58); --rule: rgba(220,215,255,.14); --violet: #8f84ff;
+    --gutter: max(clamp(18px, 3.4vw, 56px), calc((100vw - 1280px) / 2));
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #000; color: var(--ink); font-family: var(--text); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; }
+  .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: #000; isolation: isolate; }
+  .fx { position: absolute; inset: 0; z-index: 0; }
+
+  /* nav */
+  .nav { position: absolute; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 22px var(--gutter); }
+  .mark { font-family: var(--head); font-weight: 400; font-size: 17px; letter-spacing: .42em; text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; gap: 12px; }
+  .mark i { width: 18px; height: 12px; border: 1px solid currentColor; border-radius: 1px; position: relative; opacity: .9; }
+  .mark i::after { content: ""; position: absolute; left: 5px; right: 5px; bottom: -4px; height: 2px; border-radius: 2px; background: currentColor; }
+  .links { display: flex; gap: 30px; font-size: 13.5px; }
+  .links a { color: var(--mute); text-decoration: none; transition: color .3s; }
+  .links a:hover { color: #fff; }
+  .bagbtn { display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule); background: rgba(255,255,255,.03); cursor: pointer; font-size: 13.5px; transition: border-color .3s; }
+  .bagbtn:hover { border-color: rgba(255,255,255,.5); }
+  .bagbtn b { min-width: 20px; height: 20px; border-radius: 10px; background: #f3f1ff; color: #0b0b14; font-size: 11.5px; font-weight: 600; display: grid; place-items: center; padding: 0 6px; transition: transform .4s cubic-bezier(.3,1.6,.5,1); }
+  .bagbtn b.pop { transform: scale(1.3); }
+
+  /* headline */
+  .copy { position: absolute; z-index: 4; left: var(--gutter); right: var(--gutter); top: clamp(84px, 12vh, 118px); text-align: center; pointer-events: none; }
+  .eyebrow { font-size: 11.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--mute); display: inline-flex; gap: 12px; align-items: center; }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--rule); }
+  h1 { font-family: var(--head); font-weight: 200; font-size: clamp(38px, 5.2vw, 70px); line-height: 1.02; letter-spacing: -.035em; margin: 16px 0 0; }
+  h1 em { font-style: normal; font-weight: 400; background: linear-gradient(90deg, #cfc9ff, #fff 50%, #b8afff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { margin: 16px auto 0; max-width: 520px; font-size: 15.5px; line-height: 1.6; color: var(--mute); }
+
+  /* things pinned to the glass */
+  .osd { position: absolute; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 1.2s .4s; }
+  .on .osd { opacity: 1; }
+  .osd-time { font-family: var(--head); font-weight: 200; letter-spacing: -.04em; line-height: 1; color: #fff; }
+  .osd-sub { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(236,234,246,.6); margin-top: 8px; white-space: nowrap; }
+  .osd-r { text-align: right; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(236,234,246,.55); line-height: 1.8; white-space: nowrap; }
+  .osd-r b { color: #fff; font-weight: 500; }
+  .standby { position: absolute; z-index: 3; pointer-events: none; transform: translate(-50%, -50%); font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: rgba(236,234,246,.4); transition: opacity .6s; white-space: nowrap; }
+  .on .standby { opacity: 0; }
+  .power { position: absolute; z-index: 4; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 50%; border: 0; background: none; cursor: pointer; }
+  .power::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1px solid rgba(255,255,255,.0); transition: border-color .3s, inset .3s; }
+  .power:hover::after, .power:focus-visible::after { border-color: rgba(255,255,255,.5); inset: 10px; }
+  .power:focus-visible { outline: none; }
+
+  /* buy bar */
+  .bar { position: absolute; z-index: 5; left: var(--gutter); right: var(--gutter); bottom: clamp(18px, 3.4vh, 34px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+  .bar > * { min-width: 0; }
+  .switch { justify-self: start; display: inline-flex; align-items: center; gap: 12px; background: none; border: 0; cursor: pointer; padding: 0; font-size: 13.5px; color: var(--mute); }
+  .switch .track { width: 46px; height: 26px; border-radius: 13px; border: 1px solid var(--rule); background: rgba(255,255,255,.04); position: relative; transition: background .5s, border-color .5s; }
+  .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #c24a5a; box-shadow: 0 0 10px rgba(194,74,90,.6); transition: transform .5s cubic-bezier(.3,1.3,.5,1), background .5s, box-shadow .5s; }
+  .on .switch .track { background: rgba(143,132,255,.25); border-color: rgba(190,185,255,.5); }
+  .on .switch .track::after { transform: translateX(20px); background: #fff; box-shadow: 0 0 14px rgba(200,195,255,.9); }
+  .switch span b { color: #fff; font-weight: 500; }
+  .sizes { display: inline-flex; padding: 4px; border-radius: 999px; border: 1px solid var(--rule); background: rgba(10,10,20,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .sizes button { border: 0; background: none; cursor: pointer; height: 34px; padding: 0 16px; border-radius: 999px; font-size: 13.5px; color: var(--mute); transition: background .3s, color .3s; font-variant-numeric: tabular-nums; }
+  .sizes button[aria-pressed="true"] { background: #f3f1ff; color: #0b0b14; font-weight: 500; }
+  .buy { justify-self: end; display: flex; align-items: center; gap: 18px; }
+  .price { text-align: right; font-size: 13px; color: var(--mute); line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .price b { display: block; color: #fff; font-family: var(--head); font-weight: 400; font-size: 19px; letter-spacing: -.01em; }
+  .add { height: 48px; padding: 0 24px; border-radius: 999px; border: 0; cursor: pointer; background: #f3f1ff; color: #0b0b14; font-weight: 500; font-size: 14.5px; box-shadow: 0 10px 40px -12px rgba(143,132,255,.9); transition: transform .3s, background .3s; white-space: nowrap; }
+  .add:hover { background: #fff; transform: translateY(-1px); }
+
+  .toast { position: fixed; z-index: 150; left: 50%; bottom: 96px; transform: translate(-50%, 20px); opacity: 0; padding: 12px 18px; border-radius: 12px; background: rgba(16,16,28,.92); border: 1px solid var(--rule); font-size: 13.5px; transition: opacity .4s, transform .4s; pointer-events: none; white-space: nowrap; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 900px) { .links { display: none; } }
+  @media (max-width: 760px) {
+    .copy { top: 82px; }
+    .lede { font-size: 14.5px; max-width: 360px; }
+    .bar { grid-template-columns: 1fr auto; grid-template-areas: "sizes sizes" "switch buy"; row-gap: 14px; }
+    .sizes { grid-area: sizes; justify-self: center; }
+    .switch { grid-area: switch; }
+    .buy { grid-area: buy; gap: 12px; }
+    .price { display: none; }
+    .switch span:not(.track) { display: none; }
+    .eyebrow::before, .eyebrow::after { display: none; }
+    h1 em { white-space: nowrap; }
+    .add { height: 44px; padding: 0 20px; }
+    .osd-r { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .osd, .standby, .switch .track, .switch .track::after { transition: none; } }
+</style>
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
+</script>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="fx" id="fx"></div>
+
+  <nav class="nav">
+    <a class="mark" href="#" aria-label="Nocta home"><i></i>NOCTA</a>
+    <div class="links"><a href="#">Nocta One</a><a href="#">Sizes</a><a href="#">Finishes</a><a href="#">Compare</a><a href="#">Showrooms</a></div>
+    <button class="bagbtn" id="bagBtn" aria-label="Open bag">Bag <b id="bagN">0</b></button>
+  </nav>
+
+  <div class="copy">
+    <div class="eyebrow">Nocta One · Transparent OLED</div>
+    <h1>The screen that <em>isn't there.</em></h1>
+    <p class="lede">Off, it's a pane of clear glass on a fabric base. On, the room fills with light. Pick a size and switch it on.</p>
+  </div>
+
+  <div class="osd" id="osdL"><div class="osd-time" id="clock">06:48</div><div class="osd-sub">Ambient · Sunrise</div></div>
+  <div class="osd osd-r" id="osdR"><b id="osdSize">65″</b> Nocta One<br>4K · 120 Hz · 45% clear</div>
+  <div class="standby" id="standby">Standby</div>
+  <button class="power" id="power" aria-label="Turn the screen on"></button>
+
+  <div class="bar">
+    <button class="switch" id="switch" role="switch" aria-checked="false"><span class="track"></span><span>Screen <b id="state">off</b></span></button>
+    <div class="sizes" role="group" aria-label="Screen size">
+      <button data-size="55" aria-pressed="false">55″</button><button data-size="65" aria-pressed="true">65″</button><button data-size="77" aria-pressed="false">77″</button>
+    </div>
+    <div class="buy">
+      <div class="price"><b id="price">$4,290</b>or <span id="mo">$179</span>/mo · 0% APR</div>
+      <button class="add" id="add">Add to bag</button>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+  import { create } from './pane.js';
+  import { createCart } from './cart.js';
+
+  const $ = (s) => document.querySelector(s);
+  const hero = $('#hero');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // the two looks: off is clear glass in the dark, on is a sunrise behind the glass
+  const OFF = { intensity: 0.16, spread: 0.72, horizon: 338, pane: '#4c4c60', led: '#c24a5a' };
+  const ON  = { intensity: 1.22, spread: 1.15, horizon: 286, pane: '#a9a9c8', led: '#dcdcff' };
+  const SIZES = { 55: { scale: 0.88, price: 3490 }, 65: { scale: 0.95, price: 4290 }, 77: { scale: 1.02, price: 5690 } };
+  let size = 65, on = false, k = 0, kGoal = 0, sc = SIZES[size].scale, scGoal = sc;
+
+  const fx = create($('#fx'), { ...OFF, zoom: 1 });
+
+  const mix = (a, b, t) => a + (b - a) * t;
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mixHex = (a, b, t) => '#' + hex(a).map((v, i) => Math.round(mix(v, hex(b)[i], t)).toString(16).padStart(2, '0')).join('');
+  const ease = (t) => t * t * (3 - 2 * t);
+
+  // fit the pane and base between the headline and the buy bar, with the base standing on a floor line
+  function layout() {
+    const W = hero.clientWidth, H = hero.clientHeight, phone = W < 760;
+    const top = $('.copy').getBoundingClientRect().bottom - hero.getBoundingClientRect().top + (phone ? 26 : 22);
+    const floor = H - (phone ? 150 : 104);
+    const s0 = Math.min(W / 1200, H / 600);
+    const fit = Math.min((floor - top) / 425, (W - (phone ? 24 : 120)) / 640) * sc;
+    const shift = (floor - H / 2) / fit - 195;            // frame y 495 (under the base) lands on the floor line
+    return { zoom: fit / s0, shift };
+  }
+
+  function frameState() {
+    const t = ease(k);
+    const o = {
+      intensity: mix(OFF.intensity, ON.intensity, t), spread: mix(OFF.spread, ON.spread, t), horizon: mix(OFF.horizon, ON.horizon, t),
+      pane: mixHex(OFF.pane, ON.pane, t), led: mixHex(OFF.led, ON.led, t), ...layout(),
+    };
+    return o;
+  }
+  function place() {
+    const r = fx.paneRect(), s = fx.toScreen(600, 0).scale, pad = Math.max(12, 22 * s);
+    const L = $('#osdL'), R = $('#osdR');
+    L.style.left = r.x + pad + 'px'; L.style.top = r.y + pad + 'px';
+    $('#clock').style.fontSize = Math.max(26, 54 * s) + 'px';
+    R.style.right = (hero.clientWidth - r.x - r.w + pad) + 'px'; R.style.top = r.y + pad + 'px';
+    const c = fx.toScreen(600, 200); $('#standby').style.left = c.x + 'px'; $('#standby').style.top = c.y + 'px';
+    const led = fx.toScreen(600, 447); $('#power').style.left = led.x + 'px'; $('#power').style.top = led.y + 'px';
+  }
+
+  let raf = 0, last = 0;
+  function tick(now) {
+    raf = 0;
+    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+    const d = reduce ? 1 : dt / (kGoal ? 1.6 : 0.8);      // 1.6 s to switch on, 0.8 s to switch off
+    k += Math.sign(kGoal - k) * Math.min(Math.abs(kGoal - k), d);
+    sc += (scGoal - sc) * (reduce ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(scGoal - sc) < 1e-4) sc = scGoal;
+    fx.setOptions(frameState(), { quiet: true });
+    place();
+    if (k !== kGoal || sc !== scGoal) raf = requestAnimationFrame(tick);
+  }
+  const run = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+
+  function setPower(v) {
+    on = v; kGoal = v ? 1 : 0;
+    hero.classList.toggle('on', v);
+    $('#switch').setAttribute('aria-checked', v);
+    $('#state').textContent = v ? 'on' : 'off';
+    $('#power').setAttribute('aria-label', v ? 'Turn the screen off' : 'Turn the screen on');
+    run();
+  }
+  $('#switch').addEventListener('click', () => setPower(!on));
+  $('#power').addEventListener('click', () => setPower(!on));
+
+  const money = (n) => '$' + n.toLocaleString('en-US');
+  document.querySelectorAll('.sizes button').forEach((b) => b.addEventListener('click', () => {
+    size = +b.dataset.size; scGoal = SIZES[size].scale;
+    document.querySelectorAll('.sizes button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    $('#price').textContent = money(SIZES[size].price); $('#mo').textContent = money(Math.round(SIZES[size].price / 24));
+    $('#osdSize').textContent = size + '″';
+    run();
+  }));
+
+  // the ambient clock on the glass
+  const clock = () => { const d = new Date(); $('#clock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  clock(); setInterval(clock, 15000);
+
+  // bag
+  const badge = $('#bagN');
+  const cart = createCart({ onCount: (n) => { badge.textContent = n; badge.classList.add('pop'); setTimeout(() => badge.classList.remove('pop'), 300); } });
+  $('#bagBtn').addEventListener('click', () => cart.open());
+  let tt;
+  $('#add').addEventListener('click', () => {
+    cart.add({ id: `one-${size}-graphite`, name: 'Nocta One', variant: `${size}″ · Graphite base · Silver frame`, price: SIZES[size].price, swatch: '#3d4266' });
+    const t = $('#toast'); t.textContent = `Nocta One ${size}″ added to your bag`; t.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2200);
+  });
+
+  addEventListener('resize', run);
+  fx.setOptions(frameState()); place();
+  // the screen wakes up shortly after the page loads
+  setTimeout(() => setPower(true), reduce ? 0 : 700);
+  window.READY = true;
+</script>
+<script src="/work/portfolio-badge.js" data-note="Concept product page, fictional brand · nothing is sent" data-src="https://github.com/bitardev/webgl-lab/tree/main/public/work/pane-hero"></script>
+</body>
+</html>

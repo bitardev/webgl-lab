@@ -6,8 +6,8 @@
   <title>Youssef Bitar · WebGL, Three.js and GLSL</title>
   <meta name="description" content="Live WebGL work by Youssef Bitar: custom GLSL shaders, Three.js and React Three Fiber, built to a frame budget." />
   <meta property="og:title" content="Youssef Bitar · WebGL, Three.js and GLSL" />
-  <meta property="og:description" content="Live shader demos: Country Relief, Glass Knot, Iris Strands, and a React Three Fiber + TypeScript build." />
-  <meta property="og:image" content="https://webgl.develop-better-solutions.com/previews/knot.png" />
+  <meta property="og:description" content="Live WebGL landing pages and shader demos, including a React Three Fiber + TypeScript build." />
+  <meta property="og:image" content="https://webgl.develop-better-solutions.com/previews/bezel-hero.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" />
 </head>
@@ -28,8 +28,39 @@
   </section>
 
   <section class="work" id="work">
-    <h2>Selected work</h2>
-    <p class="sub">Each demo is live, with a panel to tune it, and a link to its source. All four render through one canvas, cap at 30 fps, stop when offscreen or hidden, and respect <code>prefers-reduced-motion</code>.</p>
+    <h2>Featured pages</h2>
+    <p class="sub">Full landing pages where the WebGL scene carries the story: animated poses, product interactions and UI laid out from the render. Brands are fictional concepts.</p>
+    <div class="grid">
+      <a class="card" href="/work/bezel-hero/">
+        <img src="/previews/bezel-hero.png" alt="A chrome-bezel wall clock floating in front of large PLAIN TIME lettering" loading="lazy" width="800" height="500" />
+        <div class="card__body">
+          <h3>Bezel Clock · store hero</h3>
+          <p>A 3D chrome wall clock floating over giant type, set to the visitor's time and casting a soft shadow on the letters. Product facts pose the clock, bezel finishes swap the metal, and a striped cart drawer slides in.</p>
+          <ul class="tags"><li>HDR chrome</li><li>animated poses</li><li>soft shadows</li><li>adaptive frame rate</li></ul>
+        </div>
+      </a>
+      <a class="card" href="/work/stipple/">
+        <img src="/previews/stipple.png" alt="A stippled dot portrait with echoing rings on a dark background" loading="lazy" width="800" height="500" />
+        <div class="card__body">
+          <h3>Stipple Echo · hero</h3>
+          <p>A hooded figure made of thousands of embossed dots, mirrored and echoed outward in endless diamond frames, with lens-dispersion fringes. One full-screen pass, no textures. Built as a hero for Develop Better Solutions.</p>
+          <ul class="tags"><li>GLSL stippling</li><li>procedural height field</li><li>chromatic fringes</li></ul>
+        </div>
+      </a>
+      <a class="card" href="/work/pane-hero/">
+        <img src="/previews/pane-hero.png" alt="A thin glass screen with a sunrise glowing along its horizon" loading="lazy" width="800" height="500" />
+        <div class="card__body">
+          <h3>Pane · product launch</h3>
+          <p>A product page for a frameless screen, rendered in one full-screen shader. The pointer moves the sunrise along the horizon, and the page UI is laid out from the 3D pane's projected rect.</p>
+          <ul class="tags"><li>single-pass shader</li><li>3D → DOM projection</li><li>30 fps budget</li></ul>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="work" id="experiments">
+    <h2>Shader experiments</h2>
+    <p class="sub">Each demo is live, with a panel to tune it, and a link to its source. Each renders through one canvas, cap at 30 fps, stop when offscreen or hidden, and respect <code>prefers-reduced-motion</code>.</p>
     <div class="grid">
       <a class="card" href="/demos/countries">
         <img src="/previews/countries.png" alt="Japan drawn in blue elevation tones, with part of it raised into 3D relief" loading="lazy" width="800" height="500" />

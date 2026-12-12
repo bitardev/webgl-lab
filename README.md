@@ -4,6 +4,18 @@ Live at **https://webgl.develop-better-solutions.com**
 
 A small portfolio of real-time graphics work: custom GLSL in Three.js, and the same kind of effect rebuilt in React Three Fiber with TypeScript.
 
+## Featured pages
+
+Full landing pages for fictional brands (plus one hero for Develop Better Solutions), served as-is from [`public/work`](public/work):
+
+| Page | What it shows |
+|---|---|
+| [Bezel Clock store hero](https://webgl.develop-better-solutions.com/work/bezel-hero/) | A chrome wall clock in front of giant type: HDR reflections, soft shadow on the letters, animated poses driven by the product UI, and a striped cart drawer. The cart is front-end only; nothing is sent. |
+| [Stipple Echo hero](https://webgl.develop-better-solutions.com/work/stipple/) | A procedural figure drawn as embossed dots, mirrored and echoed in endless diamond frames with dispersion fringes, in one full-screen pass. |
+| [Pane product page](https://webgl.develop-better-solutions.com/work/pane-hero/) | A frameless screen in one shader; page UI is positioned from the 3D pane's projected rect. |
+
+## Shader experiments
+
 | Demo | What it shows |
 |---|---|
 | [Country Relief](https://webgl.develop-better-solutions.com/demos/countries) · [`src/effects/countries`](src/effects/countries/countries.js) | Real elevation data as a height field, displaced in the vertex shader under a decaying pointer trail; soft cast shadows computed once in a Web Worker and packed into a half-float `DataTexture`. |
